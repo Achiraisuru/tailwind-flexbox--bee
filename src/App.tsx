@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
-import { ProgressDemo } from "./progress-demo";
-import GhostItem from "./components/ui/ghost-item";
+import { ProgressBar } from "./components/progress-bar";
+import GhostItem from "./components/ghost-item";
 import { QUESTIONS } from "./constants";
-import { Question } from "./types";
+import { Question } from "./types/types";
 import { Button } from "./components/ui/button";
-import { Bee } from "./bee";
+import { Bee } from "./components/bee";
 import { Badge } from "./components/ui/badge";
 import { Lightbulb } from "lucide-react";
-import { SuccessModal } from "./components/SuccessModal";
+import { SuccessModal } from "./components/Success-modal";
 
 export default function App(): React.ReactElement {
   const [levelIndex, setLevelIndex] = useState<number>(0);
@@ -99,247 +99,233 @@ export default function App(): React.ReactElement {
     ((levelIndex + (isFinished ? 1 : 0)) / QUESTIONS.length) * 100;
 
   return (
-    <div>
-      <main className="h-screen flex flex-col font-poppins bg-[#eff6ff] relative overflow-hidden">
-        <section className="pt-10 pb-2 flex-1 flex flex-col w-full max-w-7xl mx-auto space-y-8 relative">
-          <div className="flex items-center">
-            <div
-              className={`w-14 h-14 bg-yellow-500  p-4 rounded-lg font-mono font-bold m-2 relative`}
-            >
-              <Bee />
-            </div>
-            <div>
-              <h1 className="scroll-m-20 text-5xl font-semibold tracking-tight font-joti ">
-                <span className="text-black">
-                  Flexbox <span className="text-yellow-500">Bee</span>
-                </span>
-              </h1>
-              <Badge>Tailwind v4.1</Badge>
-            </div>
+    <section className="h-screen flex flex-col font-poppins bg-blue-50 relative overflow-hidden">
+      <div className="pt-10 pb-2 flex-1 flex flex-col w-full max-w-7xl mx-auto space-y-8 relative">
+        <header className="flex items-center">
+          <div className="w-14 h-14 bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative">
+            <Bee />
           </div>
-
           <div>
-            <div className="flex justify-between space-y-1">
-              <div>Overall Progress</div>
-              <div>
-                Level {levelIndex + 1} / {QUESTIONS.length}
-              </div>
-            </div>
-            <ProgressDemo progress={progress} />
+            <h1 className="scroll-m-20 text-5xl font-semibold tracking-tight font-joti">
+              <span>
+                Flexbox <span className="text-yellow-500">Bee</span>
+              </span>
+            </h1>
+            <Badge>Tailwind v4.1</Badge>
           </div>
+        </header>
 
-          <div className="flex-1 flex flex-col mt-5">
-            <div className="flex-1 flex flex-col">
-              <div className="grid grid-cols-2 gap-5 flex-1">
-                <div>
-                  <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
-                    {currentQuestion.title}
-                  </h4>
-                  <p className="leading-7">{currentQuestion.description}</p>
+        <div>
+          <div className="flex justify-between space-y-1">
+            <div>Overall Progress</div>
+            <div>
+              Level {levelIndex + 1} / {QUESTIONS.length}
+            </div>
+          </div>
+          <ProgressBar progress={progress} />
+        </div>
 
-                  <div className="pt-5">
-                    <div className="bg-gray-900 rounded-lg p-6 mb-8 shadow-lg">
-                      <div className="font-mono text-sm flex">
-                        {/* Line Numbers */}
-                        <div className="text-gray-600 select-none pr-4 border-r border-gray-700 mr-4 leading-8">
-                          <div className="h-8 flex items-center">1</div>
-                          <div className="h-8 flex items-center">2</div>
-                          <div className="h-8 flex items-center">3</div>
-                          <div className="h-8 flex items-center">4</div>
-                          <div className="h-8 flex items-center">5</div>
+        <div className="flex-1 flex flex-col mt-5">
+          <div className="flex-1 flex flex-col">
+            <div className="grid grid-cols-2 gap-5 flex-1">
+              <div>
+                <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
+                  {currentQuestion.title}
+                </h4>
+                <p className="leading-7">{currentQuestion.description}</p>
+
+                {/* code editor */}
+                <div className="pt-5">
+                  <div className="bg-gray-900 rounded-lg p-6 mb-8 shadow-lg">
+                    <div className="font-mono text-sm flex">
+                      {/* Line Numbers */}
+                      <div className="text-gray-600 select-none pr-4 border-r border-gray-700 mr-4 leading-8">
+                        <div className="h-8 flex items-center">1</div>
+                        <div className="h-8 flex items-center">2</div>
+                        <div className="h-8 flex items-center">3</div>
+                        <div className="h-8 flex items-center">4</div>
+                        <div className="h-8 flex items-center">5</div>
+                      </div>
+
+                      {/* Code Content */}
+                      <div className="flex-1 leading-8">
+                        <div className="flex items-center gap-2 h-8">
+                          <span className="text-gray-500">&lt;div class="</span>
+                          <input
+                            type="text"
+                            value={parentFlex}
+                            onChange={(e) => setParentFlex(e.target.value)}
+                            placeholder="flex"
+                            className="user-input w-80"
+                          />
+                          <span className="text-gray-500">"&gt;</span>
                         </div>
-
-                        {/* Code Content */}
-                        <div className="flex-1 leading-8">
-                          <div className="flex items-center gap-2 h-8">
-                            <span className="text-gray-500">
-                              &lt;div class="
-                            </span>
+                        <div className="ml-4 flex items-center gap-2 h-8">
+                          <span className="text-gray-500">
+                            &lt;div class="w-{currentQuestion.items[0].width}
+                          </span>
+                          {currentQuestion.items[0].itemSolutionClass && (
                             <input
                               type="text"
-                              value={parentFlex}
-                              onChange={(e) => setParentFlex(e.target.value)}
-                              placeholder="flex"
-                              className="bg-[#fde047] text-gray-900 px-2 py-1  rounded-lg border-2 border-yellow-500 focus:outline-none focus:border-yellow-500 h-7 w-80"
+                              value={box1Flex}
+                              onChange={(e) => setBox1Flex(e.target.value)}
+                              placeholder="?"
+                              className="user-input"
                             />
-                            <span className="text-gray-500">"&gt;</span>
-                          </div>
-                          <div className="ml-4 flex items-center gap-2 h-8">
-                            <span className="text-gray-500">
-                              &lt;div class="w-{currentQuestion.items[0].width}
-                            </span>
-                            {currentQuestion.items[0].itemSolutionClass && (
-                              <input
-                                type="text"
-                                value={box1Flex}
-                                onChange={(e) => setBox1Flex(e.target.value)}
-                                placeholder="flex-?"
-                                className="bg-[#fde047] text-gray-900 px-2 py-1 rounded-lg border-2 border-yellow-500 focus:outline-none focus:border-yellow-500 h-7"
-                              />
-                            )}
+                          )}
 
-                            <span className="text-gray-500 flex">
-                              ..."&gt; <Bee className="" color="#7ed957" />{" "}
-                              &lt;/div&gt;
-                            </span>
-                          </div>
-                          <div className="ml-4 flex items-center gap-2 h-8">
-                            <span className="text-gray-500">
-                              &lt;div class="w-{currentQuestion.items[1].width}
-                            </span>
-                            {currentQuestion.items[1].itemSolutionClass && (
-                              <input
-                                type="text"
-                                value={box2Flex}
-                                onChange={(e) => setBox2Flex(e.target.value)}
-                                placeholder="flex-?"
-                                className="bg-[#fde047] text-gray-900 px-2 py-1 rounded-lg border-2 border-yellow-500 focus:outline-none focus:border-yellow-500 w-32 h-7"
-                              />
-                            )}
-                            <span className="text-gray-500 flex">
-                              ..."&gt;
-                              <Bee className="" color="#ff5757" />
-                              &lt;/div&gt;
-                            </span>
-                          </div>
-                          <div className="ml-4 flex items-center gap-2 h-8">
-                            <span className="text-gray-500">
-                              &lt;div class="w-{currentQuestion.items[2].width}
-                            </span>
-                            {currentQuestion.items[2].itemSolutionClass && (
-                              <input
-                                type="text"
-                                value={box3Flex}
-                                onChange={(e) => setBox3Flex(e.target.value)}
-                                placeholder="flex-?"
-                                className="bg-[#fde047] text-gray-900 px-2 py-1 rounded-lg border-2 border-yellow-500 focus:outline-none focus:border-yellow-500 w-32 h-7"
-                              />
-                            )}
-                            <span className="text-gray-500 flex">
-                              ..."&gt; <Bee color="#5170ff" className="" />
-                              &lt;/div&gt;
-                            </span>
-                          </div>
-                          <div className="text-gray-500 h-8 flex items-center">
+                          <span className="text-gray-500 flex">
+                            ..."&gt; <Bee className="" color="#7ed957" />{" "}
                             &lt;/div&gt;
-                          </div>
+                          </span>
+                        </div>
+                        <div className="ml-4 flex items-center gap-2 h-8">
+                          <span className="text-gray-500">
+                            &lt;div class="w-{currentQuestion.items[1].width}
+                          </span>
+                          {currentQuestion.items[1].itemSolutionClass && (
+                            <input
+                              type="text"
+                              value={box2Flex}
+                              onChange={(e) => setBox2Flex(e.target.value)}
+                              placeholder="?"
+                              className="user-input"
+                            />
+                          )}
+                          <span className="text-gray-500 flex">
+                            ..."&gt;
+                            <Bee className="" color="#ff5757" />
+                            &lt;/div&gt;
+                          </span>
+                        </div>
+                        <div className="ml-4 flex items-center gap-2 h-8">
+                          <span className="text-gray-500">
+                            &lt;div class="w-{currentQuestion.items[2].width}
+                          </span>
+                          {currentQuestion.items[2].itemSolutionClass && (
+                            <input
+                              type="text"
+                              value={box3Flex}
+                              onChange={(e) => setBox3Flex(e.target.value)}
+                              placeholder="?"
+                              className="user-input"
+                            />
+                          )}
+                          <span className="text-gray-500 flex">
+                            ..."&gt; <Bee color="#5170ff" className="" />
+                            &lt;/div&gt;
+                          </span>
+                        </div>
+                        <div className="text-gray-500 h-8 flex items-center">
+                          &lt;/div&gt;
                         </div>
                       </div>
                     </div>
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        onClick={handleShowHints}
-                        className="bg-yellow-500 text-black font-bold shadow-[0_4px_0_hsl(40,96%,40%)] 
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <Button
+                      onClick={handleShowHints}
+                      className="bg-yellow-500 text-black font-bold shadow-[0_4px_0_hsl(40,96%,40%)] 
                         transition-all 
                         active:translate-y-[7px] active:shadow-none
                         hover:bg-yellow-400
                         duration-100 cursor-pointer rounded-lg"
-                      >
-                        <Lightbulb strokeWidth={3} />
-                      </Button>
+                    >
+                      <Lightbulb strokeWidth={3} />
+                    </Button>
 
-                      {isSolved && (
-                        <Button
-                          onClick={handleNextQuestion}
-                          className="px-5 rounded-xl 
+                    {isSolved && (
+                      <Button
+                        onClick={handleNextQuestion}
+                        className="px-5 rounded-xl 
                         cursor-pointer
                         shadow-[0_4px_0_hsl(210,87%,36%)] 
                         transition-all 
                         active:translate-y-[7px] active:shadow-none
                         duration-100"
-                        >
-                          {currentQuestion.id ===
-                          QUESTIONS[QUESTIONS.length - 1].id
-                            ? "Finish"
-                            : "Next"}
-                        </Button>
-                      )}
-                    </div>
-
-                    {showHints && (
-                      <div className="text-sm p-8 my-8 bg-yellow-300/30 rounded-lg">
-                        {currentQuestion.hints.map((item) => (
-                          <div
-                            className="grid grid-cols-2 space-y-2"
-                            key={item.id}
-                          >
-                            <div className="font-bold">
-                              {item.tailwindAttribute}
-                            </div>
-                            <div>{item.description}</div>
-                          </div>
-                        ))}
-                      </div>
+                      >
+                        {currentQuestion.id ===
+                        QUESTIONS[QUESTIONS.length - 1].id
+                          ? "Finish"
+                          : "Next"}
+                      </Button>
                     )}
                   </div>
-                </div>
 
-                <div className="h-full">
-                  <div
-                    className={`h-full rounded-xl p-3 border-3 ${
-                      isSolved ? "border-green-500" : "border-blue-600"
-                    } bg-[#dbeafe]`}
-                  >
-                    <div className={`${parentFlex} h-full relative`}>
-                      <div
-                        className={`absolute inset-0 ${currentQuestion.containerTargetClass}`}
-                      >
-                        {Array.from(currentQuestion.items).map((item, i) => (
-                          <GhostItem
-                            key={i}
-                            color={`${
-                              item.itemTargetBorderColor === "#7ed957"
-                                ? "border-green-500"
-                                : item.itemTargetBorderColor === "#ff5757"
-                                ? "border-[#ff5757]"
-                                : item.itemTargetBorderColor === "#5170ff"
-                                ? "border-[#5170ff]"
-                                : ""
-                            } `}
-                            width={item.width}
-                            height={item.height}
-                            custom={item.itemtargetClass ?? ""}
-                          />
-                        ))}
-                      </div>
-                      <div
-                        className={`w-${currentQuestion.items[0].width} h-${
-                          currentQuestion.items[0].height
-                        } ${getFlexClass(
-                          box1Flex
-                        )} bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative`}
-                      >
-                        <Bee color="#7ed957" />
-                      </div>
-                      <div
-                        className={`w-${currentQuestion.items[1].width} h-${
-                          currentQuestion.items[1].height
-                        } ${getFlexClass(
-                          box2Flex
-                        )} bg-yellow-500  p-4 rounded-lg font-mono font-bold m-2 relative`}
-                      >
-                        <Bee color="#ff5757" />
-                      </div>
-                      <div
-                        className={`w-${currentQuestion.items[2].width} h-${
-                          currentQuestion.items[2].height
-                        } ${getFlexClass(
-                          box3Flex
-                        )} bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative`}
-                      >
-                        <Bee color="#5170ff" />
-                      </div>
+                  {showHints && (
+                    <div className="text-sm p-8 my-8 bg-yellow-300/30 rounded-lg">
+                      {currentQuestion.hints.map((item) => (
+                        <div
+                          className="grid grid-cols-2 space-y-2"
+                          key={item.id}
+                        >
+                          <div className="font-bold">
+                            {item.tailwindAttribute}
+                          </div>
+                          <div>{item.description}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="h-full">
+                <div
+                  className={`h-full rounded-xl p-3 border-3 ${
+                    isSolved ? "border-green-500" : "border-blue-600"
+                  } bg-blue-100`}
+                >
+                  <div className={`${parentFlex} h-full relative`}>
+                    <div
+                      className={`absolute inset-0 ${currentQuestion.containerTargetClass}`}
+                    >
+                      {Array.from(currentQuestion.items).map((item, i) => (
+                        <GhostItem
+                          key={i}
+                          color={`${
+                            item.itemTargetBorderColor === "#7ed957"
+                              ? "border-green-500"
+                              : item.itemTargetBorderColor === "#ff5757"
+                              ? "border-[#ff5757]"
+                              : item.itemTargetBorderColor === "#5170ff"
+                              ? "border-[#5170ff]"
+                              : ""
+                          } `}
+                          width={item.width}
+                          height={item.height}
+                          custom={item.itemtargetClass ?? ""}
+                        />
+                      ))}
+                    </div>
+                    <div
+                      className={`w-${currentQuestion.items[0].width} h-${currentQuestion.items[0].height} ${box1Flex} bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative`}
+                    >
+                      <Bee color="#7ed957" />
+                    </div>
+                    <div
+                      className={`w-${currentQuestion.items[1].width} h-${currentQuestion.items[1].height} 
+                        ${box2Flex} bg-yellow-500  p-4 rounded-lg font-mono font-bold m-2 relative`}
+                    >
+                      <Bee color="#ff5757" />
+                    </div>
+                    <div
+                      className={`w-${currentQuestion.items[2].width} h-${currentQuestion.items[2].height} ${box3Flex} bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative`}
+                    >
+                      <Bee color="#5170ff" />
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div className="text-sm">@2025 Privacy Policy</div>
-        </section>
-        <SuccessModal isOpen={isFinished} />
-      </main>
-    </div>
+        <footer>
+          <div className="text-sm">@2025</div>
+        </footer>
+      </div>
+      <SuccessModal isOpen={isFinished} />
+    </section>
   );
 }

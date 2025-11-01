@@ -120,3 +120,9 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .user-input {
+    @apply bg-yellow-200 text-gray-900 px-2 py-1  rounded-lg border-2 border-yellow-500 focus:outline-none focus:border-yellow-500 h-7;
+  }
+}
