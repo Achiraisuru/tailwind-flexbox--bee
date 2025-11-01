@@ -1,15 +1,3 @@
-export interface PuzzleLevel {
-  id: number;
-  type: "flex" | "grid";
-  title: string;
-  description: string;
-  containerClasses: string;
-  targetClasses: string;
-  solution: string[];
-  items: number;
-  hintPrompt: string;
-}
-
 interface Hint {
   id: number;
   tailwindAttribute: string;

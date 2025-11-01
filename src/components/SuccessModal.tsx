@@ -1,7 +1,7 @@
 import React from "react";
-import { CheckCircleIcon } from "./Icons";
 import { useEffect } from "react";
 import confetti from "canvas-confetti";
+import { CheckCircle } from "lucide-react";
 
 interface SuccessModalProps {
   isOpen: boolean;
@@ -59,8 +59,8 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen }) => {
         className="bg-primary rounded-xl p-8 shadow-2xl border border-slate-700 w-full max-w-md text-center transform transition-all"
         onClick={(e) => e.stopPropagation()}
       >
-        <CheckCircleIcon className="h-20 w-20 text-green-400 mx-auto mb-4" />
-        <h2 className="text-3xl font-bold text-white">Congraulations!</h2>
+        <CheckCircle className="h-20 w-20 text-green-400 mx-auto mb-4" />
+        <h2 className="text-3xl font-bold text-white">Congratulations!</h2>
         <p className="text-slate-200 mt-2 mb-6">
           Great job! You've solved all the levels.
         </p>

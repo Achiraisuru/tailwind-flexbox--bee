@@ -9,7 +9,6 @@ import { Bee } from "./bee";
 import { Badge } from "./components/ui/badge";
 import { Lightbulb } from "lucide-react";
 import { SuccessModal } from "./components/SuccessModal";
-import { Analytics } from "@vercel/analytics/react";
 
 export default function App(): React.ReactElement {
   const [levelIndex, setLevelIndex] = useState<number>(0);
@@ -341,7 +340,6 @@ export default function App(): React.ReactElement {
         </section>
         <SuccessModal isOpen={isFinished} />
       </main>
-      <Analytics />
     </div>
   );
 }
