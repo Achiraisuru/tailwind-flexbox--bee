@@ -294,18 +294,18 @@ export default function App(): React.ReactElement {
                       ))}
                     </div>
                     <div
-                      className={`w-${currentQuestion.items[0].width} h-${currentQuestion.items[0].height} ${box1Flex} bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative`}
+                      className={`${currentQuestion.items[0].width} ${currentQuestion.items[0].height} ${box1Flex} bg-yellow-500 rounded-lg font-mono font-bold m-2 relative`}
                     >
                       <Bee color="#7ed957" />
                     </div>
                     <div
-                      className={`w-${currentQuestion.items[1].width} h-${currentQuestion.items[1].height} 
-                        ${box2Flex} bg-yellow-500  p-4 rounded-lg font-mono font-bold m-2 relative`}
+                      className={`${currentQuestion.items[1].width} ${currentQuestion.items[1].height} 
+                        ${box2Flex} bg-yellow-500 rounded-lg font-mono font-bold m-2 relative`}
                     >
                       <Bee color="#ff5757" />
                     </div>
                     <div
-                      className={`w-${currentQuestion.items[2].width} h-${currentQuestion.items[2].height} ${box3Flex} bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative`}
+                      className={`${currentQuestion.items[2].width} ${currentQuestion.items[2].height} ${box3Flex} bg-yellow-500 rounded-lg font-mono font-bold m-2 relative`}
                     >
                       <Bee color="#5170ff" />
                     </div>
