@@ -157,7 +157,7 @@ export default function App(): React.ReactElement {
                         </div>
                         <div className="ml-4 flex items-center gap-2 h-8">
                           <span className="text-gray-500">
-                            &lt;div class="w-{currentQuestion.items[0].width}
+                            &lt;div class="{currentQuestion.items[0].width}
                           </span>
                           {currentQuestion.items[0].itemSolutionClass && (
                             <input
@@ -176,7 +176,7 @@ export default function App(): React.ReactElement {
                         </div>
                         <div className="ml-4 flex items-center gap-2 h-8">
                           <span className="text-gray-500">
-                            &lt;div class="w-{currentQuestion.items[1].width}
+                            &lt;div class="{currentQuestion.items[1].width}
                           </span>
                           {currentQuestion.items[1].itemSolutionClass && (
                             <input
@@ -195,7 +195,7 @@ export default function App(): React.ReactElement {
                         </div>
                         <div className="ml-4 flex items-center gap-2 h-8">
                           <span className="text-gray-500">
-                            &lt;div class="w-{currentQuestion.items[2].width}
+                            &lt;div class="{currentQuestion.items[2].width}
                           </span>
                           {currentQuestion.items[2].itemSolutionClass && (
                             <input
