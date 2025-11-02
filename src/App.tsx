@@ -94,8 +94,8 @@ export default function App(): React.ReactElement {
     ((levelIndex + (isFinished ? 1 : 0)) / QUESTIONS.length) * 100;
 
   return (
-    <section className="h-screen flex flex-col font-poppins bg-blue-50 relative overflow-hidden">
-      <div className="pt-10 pb-2 flex-1 flex flex-col w-full max-w-7xl mx-auto space-y-8 relative">
+    <section className="h-screen flex flex-col font-poppins bg-blue-50 relative lg:overflow-hidden">
+      <div className="pt-10 pb-2 flex-1 flex flex-col w-full max-w-7xl mx-auto space-y-8 relative px-5">
         <header className="flex items-center">
           <div className="w-14 h-14 bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative">
             <Bee />
@@ -120,9 +120,9 @@ export default function App(): React.ReactElement {
           <ProgressBar progress={progress} />
         </div>
 
-        <div className="flex-1 flex flex-col mt-5">
-          <div className="flex-1 flex flex-col">
-            <div className="grid grid-cols-2 gap-5 flex-1">
+        <div className=" flex flex-col mt-5">
+          <div className=" flex flex-col">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 flex-1">
               <div>
                 <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
                   {currentQuestion.title}
@@ -265,7 +265,7 @@ export default function App(): React.ReactElement {
                 </div>
               </div>
 
-              <div className="h-full">
+              <div className="h-full min-h-[65vh] ">
                 <div
                   className={`h-full rounded-xl p-3 border-3 ${
                     isSolved ? "border-green-500" : "border-blue-600"
@@ -294,18 +294,18 @@ export default function App(): React.ReactElement {
                       ))}
                     </div>
                     <div
-                      className={`${currentQuestion.items[0].width} ${currentQuestion.items[0].height} ${box1Flex} bg-yellow-500 rounded-lg font-mono font-bold m-2 relative`}
+                      className={`${currentQuestion.items[0].width} ${currentQuestion.items[0].height} ${box1Flex} bg-yellow-500 rounded-lg m-2 relative`}
                     >
                       <Bee color="#7ed957" />
                     </div>
                     <div
                       className={`${currentQuestion.items[1].width} ${currentQuestion.items[1].height} 
-                        ${box2Flex} bg-yellow-500 rounded-lg font-mono font-bold m-2 relative`}
+                        ${box2Flex} bg-yellow-500 rounded-lg m-2 relative`}
                     >
                       <Bee color="#ff5757" />
                     </div>
                     <div
-                      className={`${currentQuestion.items[2].width} ${currentQuestion.items[2].height} ${box3Flex} bg-yellow-500 rounded-lg font-mono font-bold m-2 relative`}
+                      className={`${currentQuestion.items[2].width} ${currentQuestion.items[2].height} ${box3Flex} bg-yellow-500 rounded-lg m-2 relative`}
                     >
                       <Bee color="#5170ff" />
                     </div>
