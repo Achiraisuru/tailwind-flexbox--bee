@@ -21,13 +21,8 @@ export default function App(): React.ReactElement {
   const [box1Flex, setBox1Flex] = useState("");
   const [box2Flex, setBox2Flex] = useState("");
   const [box3Flex, setBox3Flex] = useState("");
-  const [showHints, setShowHints] = useState(false);
-  const hasCompleted = useRef(false);
-
-  const getFlexClass = (flex: string) => {
-    if (!flex) return "";
-    return flex.trim();
-  };
+  const [showHints, setShowHints] = useState<boolean>(false);
+  const hasCompleted = useRef<boolean>(false);
 
   useEffect(() => {
     const splitParentClasses = parentFlex.split(/\s+/).filter(Boolean);
@@ -322,7 +317,7 @@ export default function App(): React.ReactElement {
         </div>
 
         <footer>
-          <div className="text-sm">@2025</div>
+          <p className="text-sm">© 2025 Flexbox Bee. All rights reserved.</p>
         </footer>
       </div>
       <SuccessModal isOpen={isFinished} />
