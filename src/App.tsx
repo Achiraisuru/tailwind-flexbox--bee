@@ -7,7 +7,7 @@ import { Question } from "./types/types";
 import { Button } from "./components/ui/button";
 import { Bee } from "./components/bee";
 import { Badge } from "./components/ui/badge";
-import { Lightbulb } from "lucide-react";
+import { CircleX, Lightbulb } from "lucide-react";
 import { SuccessModal } from "./components/complete-modal";
 
 export default function App(): React.ReactElement {
@@ -88,8 +88,11 @@ export default function App(): React.ReactElement {
   };
 
   const handleShowHints = () => {
-    console.log("trigger");
     setShowHints((prev) => !prev);
+  };
+
+  const handleCloseHint = () => {
+    setShowHints(false);
   };
 
   const progress =
@@ -222,13 +225,13 @@ export default function App(): React.ReactElement {
                   <div className="flex justify-end gap-2">
                     <Button
                       onClick={handleShowHints}
-                      className="bg-yellow-500 text-black font-bold shadow-[0_4px_0_hsl(40,96%,40%)] 
+                      className="bg-yellow-500 text-black shadow-[0_4px_0_hsl(40,96%,40%)] 
                         transition-all 
                         active:translate-y-[7px] active:shadow-none
                         hover:bg-yellow-400
                         duration-100 cursor-pointer rounded-lg"
                     >
-                      <Lightbulb strokeWidth={3} />
+                      <Lightbulb /> Hint
                     </Button>
 
                     {isSolved && (
@@ -250,18 +253,26 @@ export default function App(): React.ReactElement {
                   </div>
 
                   {showHints && (
-                    <div className="text-sm p-8 my-8 bg-yellow-300/30 rounded-lg">
-                      {currentQuestion.hints.map((item) => (
-                        <div
-                          className="grid grid-cols-2 space-y-2"
-                          key={item.id}
-                        >
-                          <div className="font-bold">
-                            {item.tailwindAttribute}
+                    <div className="text-sm my-8 bg-yellow-300/30 rounded-lg">
+                      <div className="flex justify-end  p-2">
+                        <CircleX
+                          onClick={handleCloseHint}
+                          className="text-red-600 cursor-pointer"
+                        />
+                      </div>
+                      <div className="px-8 pb-8">
+                        {currentQuestion.hints.map((item) => (
+                          <div
+                            className="grid grid-cols-2 space-y-2"
+                            key={item.id}
+                          >
+                            <div className="font-bold">
+                              {item.tailwindAttribute}
+                            </div>
+                            <div>{item.description}</div>
                           </div>
-                          <div>{item.description}</div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
