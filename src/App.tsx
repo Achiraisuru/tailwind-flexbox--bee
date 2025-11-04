@@ -8,7 +8,7 @@ import { Button } from "./components/ui/button";
 import { Bee } from "./components/bee";
 import { Badge } from "./components/ui/badge";
 import { Lightbulb } from "lucide-react";
-import { SuccessModal } from "./components/success-modal";
+import { SuccessModal } from "./components/complete-modal";
 
 export default function App(): React.ReactElement {
   const [levelIndex, setLevelIndex] = useState<number>(0);
