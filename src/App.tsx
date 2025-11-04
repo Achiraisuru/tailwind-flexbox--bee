@@ -63,6 +63,8 @@ export default function App(): React.ReactElement {
       isChildItemThreeMatched
     ) {
       setIsSolved(true);
+    } else {
+      setIsSolved(false);
     }
   }, [parentFlex, box1Flex, box2Flex, box3Flex]);
 
