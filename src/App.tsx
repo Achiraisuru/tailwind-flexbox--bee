@@ -131,10 +131,10 @@ export default function App(): React.ReactElement {
 
                 {/* code editor */}
                 <div className="pt-5">
-                  <div className="bg-gray-900 rounded-lg p-6 mb-8 shadow-lg">
+                  <div className="bg-gray-900 rounded-lg p-6 mb-8 shadow-lg overflow-x-auto">
                     <div className="font-mono text-sm flex">
                       {/* Line Numbers */}
-                      <div className="text-gray-600 select-none pr-4 border-r border-gray-700 mr-4 leading-8">
+                      <div className="text-gray-600 select-none pr-4 border-r border-gray-700 mr-4 leading-8 hidden md:block ">
                         <div className="h-8 flex items-center">1</div>
                         <div className="h-8 flex items-center">2</div>
                         <div className="h-8 flex items-center">3</div>
@@ -144,18 +144,18 @@ export default function App(): React.ReactElement {
 
                       {/* Code Content */}
                       <div className="flex-1 leading-8">
-                        <div className="flex items-center gap-2 h-8">
+                        <div className="flex items-center gap-2 md:h-8">
                           <span className="text-gray-500">&lt;div class="</span>
                           <input
                             type="text"
                             value={parentFlex}
                             onChange={(e) => setParentFlex(e.target.value)}
                             placeholder="flex"
-                            className="user-input w-80"
+                            className="user-input  md:w-80 "
                           />
                           <span className="text-gray-500">"&gt;</span>
                         </div>
-                        <div className="ml-4 flex items-center gap-2 h-8">
+                        <div className="ml-4 flex items-center gap-2 md:h-8">
                           <span className="text-gray-500">
                             &lt;div class="{currentQuestion.items[0].width}
                           </span>
@@ -174,7 +174,7 @@ export default function App(): React.ReactElement {
                             &lt;/div&gt;
                           </span>
                         </div>
-                        <div className="ml-4 flex items-center gap-2 h-8">
+                        <div className="ml-4 flex items-center gap-2 md:h-8">
                           <span className="text-gray-500">
                             &lt;div class="{currentQuestion.items[1].width}
                           </span>
@@ -193,7 +193,7 @@ export default function App(): React.ReactElement {
                             &lt;/div&gt;
                           </span>
                         </div>
-                        <div className="ml-4 flex items-center gap-2 h-8">
+                        <div className="ml-4 flex items-center gap-2 md:h-8">
                           <span className="text-gray-500">
                             &lt;div class="{currentQuestion.items[2].width}
                           </span>
@@ -211,7 +211,7 @@ export default function App(): React.ReactElement {
                             &lt;/div&gt;
                           </span>
                         </div>
-                        <div className="text-gray-500 h-8 flex items-center">
+                        <div className="text-gray-500 md:h-8 flex items-center">
                           &lt;/div&gt;
                         </div>
                       </div>
