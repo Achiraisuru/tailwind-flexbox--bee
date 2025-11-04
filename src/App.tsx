@@ -9,6 +9,15 @@ import { Bee } from "./components/bee";
 import { Badge } from "./components/ui/badge";
 import { CircleX, ExternalLink, Lightbulb } from "lucide-react";
 import { SuccessModal } from "./components/complete-modal";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "./components/ui/select";
 
 export default function App(): React.ReactElement {
   const [levelIndex, setLevelIndex] = useState<number>(0);
@@ -23,6 +32,7 @@ export default function App(): React.ReactElement {
   const [box3Flex, setBox3Flex] = useState("");
   const [showHints, setShowHints] = useState<boolean>(false);
   const hasCompleted = useRef<boolean>(false);
+  const [difficulty, setDifficulty] = useState("easy");
 
   useEffect(() => {
     const splitParentClasses = parentFlex.split(/\s+/).filter(Boolean);
@@ -95,27 +105,78 @@ export default function App(): React.ReactElement {
     setShowHints(false);
   };
 
+  const handleChangeDifficulty = (val: string) => {
+    setDifficulty(val);
+    if (val === "hard" && showHints) {
+      setShowHints(false);
+    }
+  };
+
   const progress =
     ((levelIndex + (isFinished ? 1 : 0)) / QUESTIONS.length) * 100;
 
+  const colorMap: Record<string, string> = {
+    easy: "border-[#7ed957]",
+    medium: "border-[#5170ff]",
+    hard: "border-[#ff5757]",
+  };
+
+  const focusVisibleColorMap: Record<string, string> = {
+    easy: "focus-visible:ring-[#7ed957]",
+    medium: "focus-visible:ring-[#5170ff]",
+    hard: "focus-visible:ring-[#ff5757]",
+  };
+
   return (
     <section className="h-screen flex flex-col font-poppins bg-blue-50 relative lg:overflow-hidden">
-      <div className="pt-10 pb-2 flex-1 flex flex-col w-full max-w-7xl mx-auto space-y-8 relative px-5">
-        <header className="flex items-center">
-          <div className="w-14 h-14 bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative">
-            <Bee />
+      <div className="pt-10 pb-2 flex-1 flex flex-col w-full max-w-7xl mx-auto relative px-5">
+        <header className="flex flex-col md:flex-row justify-between items-center">
+          <div className="flex items-center">
+            <div className="w-14 h-14 bg-yellow-500 p-4 rounded-lg font-mono font-bold m-2 relative">
+              <Bee />
+            </div>
+            <div>
+              <h1 className="scroll-m-20 text-5xl font-semibold tracking-tight font-joti">
+                <span>
+                  Flexbox <span className="text-yellow-500">Bee</span>
+                </span>
+              </h1>
+              <Badge>Tailwind v4.1</Badge>
+            </div>
           </div>
-          <div>
-            <h1 className="scroll-m-20 text-5xl font-semibold tracking-tight font-joti">
-              <span>
-                Flexbox <span className="text-yellow-500">Bee</span>
-              </span>
-            </h1>
-            <Badge>Tailwind v4.1</Badge>
+          <div className="pt-5 md:pt-0">
+            <Select value={difficulty} onValueChange={handleChangeDifficulty}>
+              <SelectTrigger
+                className={`w-full p-5 ${focusVisibleColorMap[difficulty]}  ${colorMap[difficulty]}`}
+              >
+                <SelectValue placeholder="Select a fruit" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectLabel>Difficulty</SelectLabel>
+                  <SelectItem value="easy">
+                    <Bee color="#7ed957" className="size-1" />
+                  </SelectItem>
+                  <SelectItem value="medium">
+                    <div className="flex gap-2">
+                      <Bee color="#5170ff" className="size-1" />
+                      <Bee color="#5170ff" className="size-1" />
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="hard">
+                    <div className="flex gap-2">
+                      <Bee color="#ff5757" className="size-1" />
+                      <Bee color="#ff5757" className="size-1" />
+                      <Bee color="#ff5757" className="size-1" />
+                    </div>
+                  </SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
           </div>
         </header>
 
-        <div>
+        <div className="py-5">
           <div className="flex justify-between space-y-1">
             <div>Overall Progress</div>
             <div>
@@ -129,13 +190,17 @@ export default function App(): React.ReactElement {
           <div className=" flex flex-col">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 flex-1">
               <div>
-                <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
-                  {currentQuestion.title}
-                </h4>
-                <p className="leading-7">{currentQuestion.description}</p>
+                {difficulty !== "hard" && (
+                  <div className="pb-5">
+                    <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
+                      {currentQuestion.title}
+                    </h4>
+                    <p className="leading-7">{currentQuestion.description}</p>
+                  </div>
+                )}
 
                 {/* code editor */}
-                <div className="pt-5">
+                <div>
                   <div className="bg-gray-900 rounded-lg p-6 mb-8 shadow-lg overflow-x-auto">
                     <div className="font-mono text-sm flex">
                       {/* Line Numbers */}
@@ -225,16 +290,18 @@ export default function App(): React.ReactElement {
 
                   <div>
                     <div className="flex justify-end gap-2">
-                      <Button
-                        onClick={handleShowHints}
-                        className="bg-yellow-500 text-black shadow-[0_4px_0_hsl(40,96%,40%)] 
+                      {difficulty === "easy" && (
+                        <Button
+                          onClick={handleShowHints}
+                          className="bg-yellow-500 text-black shadow-[0_4px_0_hsl(40,96%,40%)] 
                         transition-all 
                         active:translate-y-[7px] active:shadow-none
                         hover:bg-yellow-400
                         duration-100 cursor-pointer rounded-lg"
-                      >
-                        <Lightbulb /> Hint
-                      </Button>
+                        >
+                          <Lightbulb /> Hint
+                        </Button>
+                      )}
 
                       {isSolved && (
                         <Button
@@ -253,21 +320,23 @@ export default function App(): React.ReactElement {
                         </Button>
                       )}
                     </div>
-                    {isSolved && currentQuestion.url.trim() !== "" && (
-                      <div className="text-sm flex justify-end py-2">
-                        <a
-                          href={currentQuestion.url}
-                          className="flex items-center gap-1 text-blue-600"
-                          target="_blank"
-                        >
-                          Read more
-                          <ExternalLink size={15} />
-                        </a>
-                      </div>
-                    )}
+
+                    {difficulty === "medium" &&
+                      currentQuestion.fullReferenceUrl.trim() !== "" && (
+                        <div className="text-sm flex justify-center py-2">
+                          <a
+                            href={currentQuestion.fullReferenceUrl}
+                            className="flex items-center gap-1 text-blue-600"
+                            target="_blank"
+                          >
+                            Use the reference to find the answers
+                            <ExternalLink size={15} />
+                          </a>
+                        </div>
+                      )}
                   </div>
 
-                  {showHints && (
+                  {showHints && difficulty === "easy" && (
                     <div className="text-sm my-8 bg-yellow-300/30 rounded-lg">
                       <div className="flex justify-end  p-2">
                         <CircleX
@@ -345,7 +414,14 @@ export default function App(): React.ReactElement {
           </div>
         </div>
 
-        <footer>
+        <footer className="flex flex-col justify-end h-full mt-2 lg:mt-0">
+          <a
+            target="_blank"
+            href="https://tailwindcss.com/docs/installation/using-vite"
+            className="text-sm text-blue-600 flex items-center gap-2"
+          >
+            Tailwind CSS Docs <ExternalLink size={15} />
+          </a>
           <p className="text-sm">© 2025 Flexbox Bee. All rights reserved.</p>
         </footer>
       </div>

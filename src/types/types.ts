@@ -9,6 +9,7 @@ export interface Question {
   type: "flex" | "grid";
   title: string;
   url: string;
+  fullReferenceUrl: string;
   description: string;
   containerTargetClass: string;
   containerSolutionClass: string[];

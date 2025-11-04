@@ -7,6 +7,7 @@ export const QUESTIONS: Question[] = [
     category: "justify-content",
     title: "Center the Items",
     url: "https://tailwindcss.com/docs/justify-content#center",
+    fullReferenceUrl: "https://tailwindcss.com/docs/justify-content",
     description:
       "Use Flexbox to center the items horizontally within the container",
     containerTargetClass: "flex justify-center",
@@ -53,6 +54,7 @@ export const QUESTIONS: Question[] = [
     category: "justify-content",
     title: "Move Items to the End",
     url: "https://tailwindcss.com/docs/justify-content#end",
+    fullReferenceUrl: "https://tailwindcss.com/docs/justify-content",
     description:
       "Use Flexbox to position all items at the end of the container",
     containerTargetClass: "flex justify-end",
@@ -99,6 +101,7 @@ export const QUESTIONS: Question[] = [
     category: "justify-content",
     title: "Space Items Apart",
     url: "https://tailwindcss.com/docs/justify-content#space-between",
+    fullReferenceUrl: "https://tailwindcss.com/docs/justify-content",
     description:
       "Use Flexbox to distribute items with equal space between them",
     containerTargetClass: "flex justify-between",
@@ -145,6 +148,7 @@ export const QUESTIONS: Question[] = [
     category: "justify-content",
     title: "Create Equal Space Around Items",
     url: "https://tailwindcss.com/docs/justify-content#space-around",
+    fullReferenceUrl: "https://tailwindcss.com/docs/justify-content",
     description:
       "Use Flexbox to distribute items with equal space around each side of each item",
     containerTargetClass: "flex justify-around",
@@ -192,6 +196,7 @@ export const QUESTIONS: Question[] = [
     category: "justify-content",
     title: "Distribute Items Evenly",
     url: "https://tailwindcss.com/docs/justify-content#space-evenly",
+    fullReferenceUrl: "https://tailwindcss.com/docs/justify-content",
     description:
       "Use Flexbox to distribute items with equal space between and around them",
     containerTargetClass: "flex justify-evenly",
@@ -239,6 +244,7 @@ export const QUESTIONS: Question[] = [
     category: "flex-direction",
     title: "Reverse and Center Items",
     url: "https://tailwindcss.com/docs/flex-direction#row-reversed",
+    fullReferenceUrl: "https://tailwindcss.com/docs/flex-direction",
     description:
       "Use Flexbox to reverse the order of items and center them horizontally.",
     containerTargetClass: "flex flex-row-reverse justify-center",
@@ -292,6 +298,7 @@ export const QUESTIONS: Question[] = [
     type: "flex",
     title: "Center Items Vertically",
     url: "https://tailwindcss.com/docs/flex-direction#column",
+    fullReferenceUrl: "https://tailwindcss.com/docs/flex-direction",
     category: "flex-direction",
     description:
       "Use Flexbox to arrange items in a column and center them vertically.",
@@ -345,6 +352,7 @@ export const QUESTIONS: Question[] = [
     category: "flex-direction",
     title: "Reverse Column and Center",
     url: "https://tailwindcss.com/docs/flex-direction#column-reversed",
+    fullReferenceUrl: "https://tailwindcss.com/docs/flex-direction",
     description:
       "Use Flexbox to arrange items in a reversed column and center them vertically",
     containerTargetClass: "flex flex-col-reverse justify-center",
@@ -397,6 +405,7 @@ export const QUESTIONS: Question[] = [
     category: "flex",
     title: "Make Items Grow in Available space",
     url: "https://tailwindcss.com/docs/flex#basic-example",
+    fullReferenceUrl: "https://tailwindcss.com/docs/flex",
     description: "Use Flexbox to make specific items fill the available space",
     containerTargetClass: "flex",
     containerSolutionClass: ["flex"],
@@ -448,6 +457,7 @@ export const QUESTIONS: Question[] = [
     category: "flex",
     title: "Make Items Grow in Available space",
     url: "https://tailwindcss.com/docs/flex#auto",
+    fullReferenceUrl: "https://tailwindcss.com/docs/flex",
     description: "Use Flexbox to make items grow based on their initial size",
     containerTargetClass: "flex",
     containerSolutionClass: ["flex"],
@@ -500,6 +510,7 @@ export const QUESTIONS: Question[] = [
     category: "flex",
     title: "Reverse and Fill Space",
     url: "",
+    fullReferenceUrl: "",
     description:
       "Use Flexbox to reverse the item order and make them fill the available space.",
     containerTargetClass: "flex flex-row-reverse",
@@ -558,6 +569,7 @@ export const QUESTIONS: Question[] = [
     category: "align-items",
     title: "Center Items on Cross Axis",
     url: "https://tailwindcss.com/docs/align-items#center",
+    fullReferenceUrl: "https://tailwindcss.com/docs/align-items",
     description:
       "Use Flexbox to center the items vertically within the container.",
     containerTargetClass: "flex items-center",
@@ -604,6 +616,7 @@ export const QUESTIONS: Question[] = [
     category: "align-items",
     title: "Align Items to Bottom",
     url: "https://tailwindcss.com/docs/align-items#end",
+    fullReferenceUrl: "https://tailwindcss.com/docs/align-items",
     description:
       "Use Flexbox to align the items to the bottom of the container.",
     containerTargetClass: "flex items-end",
@@ -650,6 +663,7 @@ export const QUESTIONS: Question[] = [
     category: "align-items",
     title: "Center Items in Both Directions",
     url: "",
+    fullReferenceUrl: "",
     description:
       "Use Flexbox to center the items both horizontally and vertically within the container.",
     containerTargetClass: "flex items-center justify-center",
@@ -701,6 +715,7 @@ export const QUESTIONS: Question[] = [
     category: "align-items",
     title: "Align to Bottom Right Corner",
     url: "",
+    fullReferenceUrl: "",
     description:
       "Use Flexbox to arrange items in a column and align them to the bottom right corner.",
     containerTargetClass: "flex items-end justify-end flex-col",
@@ -757,6 +772,7 @@ export const QUESTIONS: Question[] = [
     category: "align-items",
     title: "Reverse, Center and Align to Bottom",
     url: "",
+    fullReferenceUrl: "",
     description:
       "Use Flexbox to reverse the item order, center them horizontally, and align them to the bottom.",
     containerTargetClass: "flex items-end justify-center flex-row-reverse",
@@ -818,6 +834,7 @@ export const QUESTIONS: Question[] = [
     category: "align-self",
     title: "Center a Single Item",
     url: "https://tailwindcss.com/docs/align-self#center",
+    fullReferenceUrl: "https://tailwindcss.com/docs/align-self",
     description:
       "Use Flexbox to center one specific item vertically within the container.",
     containerTargetClass: "flex ",
@@ -866,6 +883,7 @@ export const QUESTIONS: Question[] = [
     category: "align-self",
     title: "Align a Single Item to Bottom",
     url: "https://tailwindcss.com/docs/align-self#end",
+    fullReferenceUrl: "https://tailwindcss.com/docs/align-self",
     description:
       "Use Flexbox to align one specific item to the bottom of the container vertically.",
     containerTargetClass: "flex",
@@ -915,6 +933,7 @@ export const QUESTIONS: Question[] = [
     category: "align-self",
     title: "Space Items and Align One to Bottom",
     url: "",
+    fullReferenceUrl: "",
     description:
       "Use Flexbox to distribute items with space between them and align one item to the bottom.",
     containerTargetClass: "flex justify-between",
@@ -969,6 +988,7 @@ export const QUESTIONS: Question[] = [
     category: "align-self",
     title: "Center Column with One Item at Right",
     url: "",
+    fullReferenceUrl: "",
     description:
       "Use Flexbox to arrange items in a centered column with one item aligned to the right.",
     containerTargetClass: "flex justify-center flex-col",
@@ -1027,6 +1047,7 @@ export const QUESTIONS: Question[] = [
     category: "align-self",
     title: "Reverse Column with Mixed Alignment",
     url: "https://tailwindcss.com/docs/align-self#start",
+    fullReferenceUrl: "https://tailwindcss.com/docs/align-self",
     description:
       "Use Flexbox to reverse items in a column, align them to the right, with one item on the left.",
     containerTargetClass: "flex flex-col-reverse items-end",
