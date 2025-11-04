@@ -7,7 +7,7 @@ import { Question } from "./types/types";
 import { Button } from "./components/ui/button";
 import { Bee } from "./components/bee";
 import { Badge } from "./components/ui/badge";
-import { CircleX, Lightbulb } from "lucide-react";
+import { CircleX, ExternalLink, Lightbulb } from "lucide-react";
 import { SuccessModal } from "./components/complete-modal";
 
 export default function App(): React.ReactElement {
@@ -222,33 +222,48 @@ export default function App(): React.ReactElement {
                       </div>
                     </div>
                   </div>
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      onClick={handleShowHints}
-                      className="bg-yellow-500 text-black shadow-[0_4px_0_hsl(40,96%,40%)] 
+
+                  <div>
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        onClick={handleShowHints}
+                        className="bg-yellow-500 text-black shadow-[0_4px_0_hsl(40,96%,40%)] 
                         transition-all 
                         active:translate-y-[7px] active:shadow-none
                         hover:bg-yellow-400
                         duration-100 cursor-pointer rounded-lg"
-                    >
-                      <Lightbulb /> Hint
-                    </Button>
+                      >
+                        <Lightbulb /> Hint
+                      </Button>
 
-                    {isSolved && (
-                      <Button
-                        onClick={handleNextQuestion}
-                        className="px-5 rounded-xl 
+                      {isSolved && (
+                        <Button
+                          onClick={handleNextQuestion}
+                          className="px-5 rounded-xl 
                         cursor-pointer
                         shadow-[0_4px_0_hsl(210,87%,36%)] 
                         transition-all 
                         active:translate-y-[7px] active:shadow-none
                         duration-100"
-                      >
-                        {currentQuestion.id ===
-                        QUESTIONS[QUESTIONS.length - 1].id
-                          ? "Finish"
-                          : "Next"}
-                      </Button>
+                        >
+                          {currentQuestion.id ===
+                          QUESTIONS[QUESTIONS.length - 1].id
+                            ? "Finish"
+                            : "Next"}
+                        </Button>
+                      )}
+                    </div>
+                    {isSolved && currentQuestion.url.trim() !== "" && (
+                      <div className="text-sm flex justify-end py-2">
+                        <a
+                          href={currentQuestion.url}
+                          className="flex items-center gap-1 text-blue-600"
+                          target="_blank"
+                        >
+                          Read more
+                          <ExternalLink size={15} />
+                        </a>
+                      </div>
                     )}
                   </div>
 

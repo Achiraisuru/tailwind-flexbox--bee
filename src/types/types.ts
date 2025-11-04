@@ -8,6 +8,7 @@ export interface Question {
   id: number;
   type: "flex" | "grid";
   title: string;
+  url: string;
   description: string;
   containerTargetClass: string;
   containerSolutionClass: string[];
