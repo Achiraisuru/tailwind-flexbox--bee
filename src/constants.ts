@@ -850,7 +850,7 @@ export const QUESTIONS: Question[] = [
     title: "Align a Single Item to Bottom",
     description:
       "Use Flexbox to align one specific item to the bottom of the container vertically.",
-    containerTargetClass: "flex ",
+    containerTargetClass: "flex",
     containerSolutionClass: ["flex"],
     items: [
       {

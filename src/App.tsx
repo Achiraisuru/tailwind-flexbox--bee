@@ -267,32 +267,11 @@ export default function App(): React.ReactElement {
 
               <div className="h-full min-h-[65vh] ">
                 <div
-                  className={`h-full rounded-xl p-3 border-3 ${
+                  className={`h-full relative rounded-xl border-3 ${
                     isSolved ? "border-green-500" : "border-blue-600"
                   } bg-blue-100`}
                 >
-                  <div className={`${parentFlex} h-full relative`}>
-                    <div
-                      className={`absolute inset-0 ${currentQuestion.containerTargetClass}`}
-                    >
-                      {Array.from(currentQuestion.items).map((item, i) => (
-                        <GhostItem
-                          key={i}
-                          color={`${
-                            item.itemTargetBorderColor === "#7ed957"
-                              ? "border-green-500"
-                              : item.itemTargetBorderColor === "#ff5757"
-                              ? "border-[#ff5757]"
-                              : item.itemTargetBorderColor === "#5170ff"
-                              ? "border-[#5170ff]"
-                              : ""
-                          } `}
-                          width={item.width}
-                          height={item.height}
-                          custom={item.itemtargetClass ?? ""}
-                        />
-                      ))}
-                    </div>
+                  <div className={`${parentFlex} h-full `}>
                     <div
                       className={`${currentQuestion.items[0].width} ${currentQuestion.items[0].height} ${box1Flex} bg-yellow-500 rounded-lg m-2 relative`}
                     >
@@ -309,6 +288,28 @@ export default function App(): React.ReactElement {
                     >
                       <Bee color="#5170ff" />
                     </div>
+                  </div>
+
+                  <div
+                    className={`absolute inset-0 ${currentQuestion.containerTargetClass}`}
+                  >
+                    {Array.from(currentQuestion.items).map((item, i) => (
+                      <GhostItem
+                        key={i}
+                        color={`${
+                          item.itemTargetBorderColor === "#7ed957"
+                            ? "border-green-500"
+                            : item.itemTargetBorderColor === "#ff5757"
+                            ? "border-[#ff5757]"
+                            : item.itemTargetBorderColor === "#5170ff"
+                            ? "border-[#5170ff]"
+                            : ""
+                        } `}
+                        width={item.width}
+                        height={item.height}
+                        custom={item.itemtargetClass ?? ""}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
